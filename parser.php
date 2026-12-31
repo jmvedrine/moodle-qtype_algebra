@@ -1478,6 +1478,8 @@ class qtype_algebra_parser {
      * @return top term of the parsed expression
      */
     public function parse($text, $variables = array(), $undecvars = false) {
+        // There is no answer yet when a question is displayed for the first time.
+        $text = $text ?? '';
         // Create a regular expression to match the known variables if an array is specified.
         if (!empty($variables)) {
             // Create an empty array to store the list of extra regular expressions to match.
