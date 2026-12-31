@@ -265,7 +265,7 @@ class qtype_algebra_question extends question_graded_by_strategy
             // Loop over all the variables in the question.
             foreach ($this->variables as $var) {
                 // Set the value of the variable to a random number between the min and max.
-                $values[$var->name] = $var->min + lcg_value() * abs($var->max - $var->min);
+                $values[$var->name] = $var->min + mt_rand() / mt_getrandmax() * abs($var->max - $var->min);
             }
             $respvalue = $response->evaluate($values);
             $ansvalue = $answer->evaluate($values);
